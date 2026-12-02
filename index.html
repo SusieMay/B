@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="btc95-repo" content="SusieMay/B">
+  <title>BTC Portfolio Manager 95</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23806000' d='M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2z'/%3E%3Cpath fill='%23ffd700' d='M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z'/%3E%3Cpath fill='%23806000' fill-rule='evenodd' d='M5 4h5v1h1v2h-1v1h1v1h1v2h-1v1H5zM7 5h3v2H7zM7 8h3v1h1v2H7zM7 2h1v2H7zM9 2h1v2H9zM7 12h1v2H7zM9 12h1v2H9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/win95.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <script src="aggregate-redirect.js"></script>
+  <script src="frame-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="vendor/supabase.js" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Ikony pixel-art (16x16), używane przez <use href="#..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-coin" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#806000" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2z"/>
+      <path fill="#ffd700" d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/>
+      <path fill="#ffffa0" d="M4 3h2v1H4zM3 4h1v2H3z"/>
+      <path fill="#806000" fill-rule="evenodd" d="M5 4h5v1h1v2h-1v1h1v1h1v2h-1v1H5zM7 5h3v2H7zM7 8h3v1h1v2H7zM7 2h1v2H7zM9 2h1v2H9zM7 12h1v2H7zM9 12h1v2H9z"/>
+    </symbol>
+    <symbol id="ico-wallet" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#000" d="M1 4h13v1h1v9H1z"/>
+      <path fill="#808000" d="M2 5h12v8H2z"/>
+      <path fill="#c0c000" d="M2 5h12v1H2z"/>
+      <path fill="#000" d="M3 2h9v2H3z"/>
+      <path fill="#fff" d="M4 3h7v1H4z"/>
+      <path fill="#000" d="M10 8h5v3h-5z"/>
+      <path fill="#ffd700" d="M11 9h1v1h-1z"/>
+    </symbol>
+    <symbol id="ico-warning" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#000" d="M7 0h2v2h1v3h1v3h1v3h1v3h1v2H1v-2h1v-3h1V8h1V5h1V2h1V0z"/>
+      <path fill="#ffff00" d="M7 2h2v3h1v3h1v3h1v3H3v-3h1V8h1V5h1V2z"/>
+      <path fill="#000" d="M7 5h2v5H7zM7 11h2v2H7z"/>
+    </symbol>
+    <symbol id="ico-info" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#000" d="M5 0h6v1h2v1h1v2h1v2h1v4h-1v2h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1v-2H0V6h1V4h1V2h1V1h2z"/>
+      <path fill="#0000ff" d="M5 1h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z"/>
+      <path fill="#fff" d="M7 3h2v2H7zM6 6h3v6h1v1H6v-1h1V7H6z"/>
+    </symbol>
+    <symbol id="ico-chart" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#fff" d="M1 1h14v14H1z"/>
+      <path fill="#000" d="M1 1h1v13h13v1H1z"/>
+      <path fill="#000080" d="M3 11h1v-2h2v-3h2v2h2V4h2V2h2v1h-1v2h-2v4H7V7H6v3H4v2H3z"/>
+    </symbol>
+    <symbol id="ico-lock" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path fill="#000" d="M5 1h6v1h1v5h2v9H2V7h2V2h1zM6 3v4h4V3z"/>
+      <path fill="#808080" d="M5 2h6v1H5zM5 3h1v4H5zM10 3h1v4h-1z"/>
+      <path fill="#ffd700" d="M3 8h10v7H3z"/>
+      <path fill="#ffffa0" d="M3 8h10v1H3z"/>
+      <path fill="#806000" d="M3 14h10v1H3zM7 10h2v3H7z"/>
+    </symbol>
+  </svg>
+
+  <div class="desktop" id="desktop">
+    <nav class="desktop-icons" aria-label="Pulpit">
+      <button class="desktop-icon" id="desktop-icon" type="button" title="Kliknij dwukrotnie, aby otworzyć">
+        <svg aria-hidden="true"><use href="#ico-wallet"/></svg>
+        <span class="icon-label">BTC Portfolio</span>
+      </button>
+    </nav>
+
+    <main class="window active" id="app-window" aria-labelledby="app-title">
+      <div class="title-bar">
+        <svg class="title-bar-icon" aria-hidden="true"><use href="#ico-coin"/></svg>
+        <div class="title-bar-text" id="app-title">BTC Portfolio Manager 95</div>
+        <div class="title-bar-buttons">
+          <button type="button" data-minimize aria-label="Minimalizuj" title="Minimalizuj"></button>
+          <button type="button" data-maximize aria-label="Maksymalizuj" title="Maksymalizuj"></button>
+          <button type="button" data-close aria-label="Zamknij" title="Zamknij"></button>
+        </div>
+      </div>
+
+      <div class="window-body app-body">
+        <ul role="menubar" id="menubar" aria-label="Menu główne">
+          <li role="menuitem" tabindex="0" aria-haspopup="true" aria-expanded="false">
+            <span class="menu-label"><u>P</u>lik</span>
+            <ul role="menu">
+              <li role="menuitem" tabindex="-1" data-action="refresh" data-shortcut="F5">Odśwież dane</li>
+              <li role="menuitem" tabindex="-1" data-action="download">Zapisz portfolio.json…</li>
+              <li role="separator"></li>
+              <li role="menuitem" tabindex="-1" data-action="unlock" aria-disabled="true">Zaloguj…</li>
+              <li role="menuitem" tabindex="-1" data-action="lock" aria-disabled="true">Zablokuj</li>
+              <li role="separator"></li>
+              <li role="menuitem" tabindex="-1" data-action="close">Zamknij</li>
+            </ul>
+          </li>
+          <li role="menuitem" tabindex="0" aria-haspopup="true" aria-expanded="false">
+            <span class="menu-label"><u>W</u>idok</span>
+            <ul role="menu">
+              <li role="menuitemradio" tabindex="-1" data-action="tab" data-tab="chart" aria-checked="true">Wykres wartości</li>
+              <li role="menuitemradio" tabindex="-1" data-action="tab" data-tab="history" aria-checked="false">Historia transakcji</li>
+              <li role="menuitemradio" tabindex="-1" data-action="tab" data-tab="deposits" aria-checked="false">Rejestr wpłat</li>
+              <li role="separator"></li>
+              <li role="menuitemcheckbox" tabindex="-1" data-action="lcd" aria-checked="false">Ekran LCD</li>
+              <li role="menuitemcheckbox" tabindex="-1" data-action="maximize" aria-checked="false">Pełny ekran</li>
+            </ul>
+          </li>
+          <li role="menuitem" tabindex="0" aria-haspopup="true" aria-expanded="false">
+            <span class="menu-label">W<u>a</u>luta: [<span id="menu-currency">EUR</span>]</span>
+            <ul role="menu">
+              <li role="menuitemradio" tabindex="-1" data-action="currency" data-currency="EUR" aria-checked="true">EUR – euro</li>
+              <li role="menuitemradio" tabindex="-1" data-action="currency" data-currency="PLN" aria-checked="false">PLN – złoty polski</li>
+            </ul>
+          </li>
+          <li role="menuitem" tabindex="0" aria-haspopup="true" aria-expanded="false">
+            <span class="menu-label">Po<u>m</u>oc</span>
+            <ul role="menu">
+              <li role="menuitem" tabindex="-1" data-action="help-deposits">Jak dodać wpłatę…</li>
+              <li role="menuitem" tabindex="-1" data-action="privacy">Prywatność danych…</li>
+              <li role="separator"></li>
+              <li role="menuitem" tabindex="-1" data-action="about">O programie BTC Portfolio Manager 95</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="notice" id="notice" hidden>
+          <svg class="notice-icon" aria-hidden="true"><use href="#ico-warning"/></svg>
+          <ul id="notice-list"></ul>
+        </div>
+
+        <section class="tiles" aria-label="Podsumowanie portfela">
+          <fieldset class="tile">
+            <legend>Aktualna wartość portfela</legend>
+            <div class="display" aria-live="polite">
+              <div class="display-main" id="tile-value">—</div>
+              <div class="display-sub" id="tile-btc">0.00000000 BTC</div>
+              <div class="display-sub muted" id="tile-sats">0 sat</div>
+            </div>
+          </fieldset>
+
+          <fieldset class="tile">
+            <legend>Zainwestowany kapitał</legend>
+            <div class="display">
+              <div class="display-main" id="tile-invested">—</div>
+              <div class="display-sub" id="tile-invested-sub">Cost basis</div>
+              <div class="display-sub muted" id="tile-invested-note">&nbsp;</div>
+            </div>
+          </fieldset>
+
+          <fieldset class="tile">
+            <legend>Zysk / Strata (PnL)</legend>
+            <div class="display">
+              <div class="display-main" id="tile-pnl">—</div>
+              <div class="display-sub" id="tile-pnl-pct">—</div>
+              <div class="display-sub muted" id="tile-pnl-other">&nbsp;</div>
+            </div>
+          </fieldset>
+
+          <fieldset class="tile">
+            <legend>Średnia cena (DCA) vs kurs</legend>
+            <div class="display">
+              <div class="display-row">
+                <span class="display-label">Śr. cena zakupu</span>
+                <span class="value" id="tile-avg">—</span>
+              </div>
+              <div class="display-row">
+                <span class="display-label">Kurs BTC</span>
+                <span class="value" id="tile-price">—</span>
+              </div>
+              <div class="display-row">
+                <span class="display-label">Różnica</span>
+                <span id="tile-price-diff">—</span>
+              </div>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="tabs" id="tabs">
+          <menu role="tablist" aria-label="Widoki">
+            <button type="button" role="tab" id="tab-chart" aria-controls="panel-chart" aria-selected="true"><span>Wykres wartości</span></button>
+            <button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1"><span>Historia transakcji</span></button>
+            <button type="button" role="tab" id="tab-deposits" aria-controls="panel-deposits" aria-selected="false" tabindex="-1"><span>Rejestr wpłat (Deposits)</span></button>
+          </menu>
+
+          <article role="tabpanel" id="panel-chart" aria-labelledby="tab-chart">
+            <div class="toolbar">
+              <div class="range-buttons" role="group" aria-label="Zakres wykresu">
+                <button type="button" data-range="30" aria-pressed="false">30 dni</button>
+                <button type="button" data-range="90" aria-pressed="false">90 dni</button>
+                <button type="button" data-range="365" aria-pressed="false">1 rok</button>
+                <button type="button" data-range="all" aria-pressed="true">Wszystko</button>
+              </div>
+              <span class="spacer"></span>
+              <div class="legend" aria-hidden="true">
+                <span><span class="legend-swatch" style="border-color:#000080"></span>Wartość portfela</span>
+                <span><span class="legend-swatch" style="border-top-style:dashed;border-color:#800080"></span>Zainwestowany kapitał</span>
+              </div>
+            </div>
+            <div class="chart-frame">
+              <canvas id="chart" aria-label="Wykres wartości portfela i zainwestowanego kapitału" role="img"></canvas>
+              <div class="chart-empty" id="chart-empty" hidden></div>
+            </div>
+            <p class="hint">Dane dzienne i transakcje są synchronizowane z Supabase; nowe odczyty publikuje GitHub Actions.</p>
+          </article>
+
+          <article role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+            <div class="panel-grid">
+              <fieldset>
+                <legend>Transakcje on-chain (zanonimizowane)</legend>
+                <div class="list table-box">
+                  <table class="detailed">
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Typ</th>
+                        <th class="num">Kwota BTC</th>
+                        <th class="num">Satoshi</th>
+                        <th class="num">Kurs z dnia</th>
+                        <th class="num">Wartość</th>
+                        <th class="num">Koszt (wpłaty)</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tx-body"></tbody>
+                  </table>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Dzienne odczyty</legend>
+                <div class="list table-box">
+                  <table class="detailed">
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th class="num">Saldo BTC</th>
+                        <th class="num">Kurs BTC</th>
+                        <th class="num">Wartość</th>
+                        <th class="num">Zainwestowano</th>
+                        <th class="num">PnL</th>
+                        <th>Źródło</th>
+                      </tr>
+                    </thead>
+                    <tbody id="snap-body"></tbody>
+                  </table>
+                </div>
+              </fieldset>
+            </div>
+          </article>
+
+          <article role="tabpanel" id="panel-deposits" aria-labelledby="tab-deposits" hidden>
+            <div class="panel-grid">
+              <fieldset>
+                <legend>Rejestr wpłat</legend>
+                <div class="toolbar">
+                  <button type="button" id="dep-add" data-action="deposit-add">Dodaj wpłatę…</button>
+                  <button type="button" id="dep-edit" data-action="deposit-edit" disabled>Edytuj…</button>
+                  <button type="button" id="dep-delete" data-action="deposit-delete" disabled>Usuń</button>
+                  <span class="spacer"></span>
+                  <span class="hint">Kliknij wiersz, aby go zaznaczyć; dwuklik – edycja.</span>
+                </div>
+                <div class="list table-box">
+                  <table class="detailed">
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th class="num">Kwota EUR</th>
+                        <th class="num">Kwota PLN</th>
+                        <th>Notatka</th>
+                        <th>Dopasowanie on-chain</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dep-body"></tbody>
+                    <tfoot>
+                      <tr>
+                        <td>Razem</td>
+                        <td class="num" id="dep-total-eur">—</td>
+                        <td class="num" id="dep-total-pln">—</td>
+                        <td colspan="2" id="dep-total-count"></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </fieldset>
+
+              <fieldset id="unassigned-box" hidden>
+                <legend>Nieprzypisane wpływy – do uzupełnienia</legend>
+                <div class="list table-box">
+                  <table class="detailed">
+                    <thead>
+                      <tr>
+                        <th>Data bloku</th>
+                        <th class="num">Kwota BTC</th>
+                        <th class="num">Kurs z dnia</th>
+                        <th class="num">Szacowany koszt EUR</th>
+                        <th class="num">Szacowany koszt PLN</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="unassigned-body"></tbody>
+                  </table>
+                </div>
+                <p class="hint">Te wpływy nie mają odpowiednika w rejestrze wpłat, więc do kosztu bazowego doliczono ich wartość po kursie z dnia bloku. Dopisz faktycznie zapłacone kwoty, aby PnL był dokładny.</p>
+              </fieldset>
+            </div>
+          </article>
+        </section>
+
+        <footer class="status-bar" aria-label="Pasek stanu">
+          <div class="status-bar-field" id="status-conn"><span class="led" id="status-led"></span><span id="status-conn-text">Łączenie…</span></div>
+          <div class="status-bar-field grow" id="status-updated">Ostatnia aktualizacja: —</div>
+          <div class="status-bar-field" id="status-addresses">Adresy: —</div>
+          <div class="status-bar-field" id="status-source">Kurs: —</div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="taskbar" role="toolbar" aria-label="Pasek zadań">
+    <button type="button" class="start-button" id="start-button" aria-haspopup="true" aria-expanded="false">
+      <svg aria-hidden="true"><use href="#ico-coin"/></svg>Start
+    </button>
+    <button type="button" class="task-button active" id="task-button">
+      <svg aria-hidden="true"><use href="#ico-wallet"/></svg><span>BTC Portfolio Manager 95</span>
+    </button>
+    <div class="tray">
+      <span id="tray-led" class="led" title="Status danych"></span>
+      <span id="tray-clock">--:--</span>
+    </div>
+  </div>
+
+  <div class="window start-menu" id="start-menu" hidden>
+    <div class="start-stripe">BTC<span>95</span></div>
+    <ul role="menu" aria-label="Menu Start" style="display:block;position:static;border:0;box-shadow:none;min-width:0;margin:0">
+      <li role="menuitem" tabindex="-1" data-action="open"><svg aria-hidden="true"><use href="#ico-wallet"/></svg>BTC Portfolio Manager</li>
+      <li role="menuitem" tabindex="-1" data-action="refresh"><svg aria-hidden="true"><use href="#ico-chart"/></svg>Odśwież dane</li>
+      <li role="menuitem" tabindex="-1" data-action="privacy"><svg aria-hidden="true"><use href="#ico-info"/></svg>Prywatność danych</li>
+      <li role="separator"></li>
+      <li role="menuitem" tabindex="-1" data-action="about"><svg aria-hidden="true"><use href="#ico-coin"/></svg>O programie…</li>
+    </ul>
+  </div>
+
+  <!-- Ekran logowania w stylu Windows 95 (jak w A) -->
+  <div class="login-screen" id="login-screen" hidden>
+    <section class="window dialog active" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="title-bar">
+        <div class="title-bar-text" id="login-title">Logowanie</div>
+      </div>
+      <form class="window-body login-form" id="login-form" novalidate autocomplete="on">
+        <p id="login-notice" class="login-notice" hidden></p>
+        <label for="login-user">Użytkownik:</label>
+        <input type="email" id="login-user" name="username" autocomplete="username" spellcheck="false" maxlength="254">
+        <label for="login-pass">Hasło:</label>
+        <input type="password" id="login-pass" name="password" autocomplete="current-password" maxlength="256">
+        <label class="checkbox"><input type="checkbox" id="login-remember"> Zapamiętaj hasło</label>
+        <p class="dialog-error" id="login-error" role="alert" hidden></p>
+        <div class="login-actions">
+          <button type="submit" class="primary" id="login-ok">Zaloguj</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="dialog" hidden>
+    <section class="window dialog active" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="title-bar">
+        <div class="title-bar-text" id="dialog-title">Informacja</div>
+        <div class="title-bar-buttons">
+          <button type="button" data-close aria-label="Zamknij"></button>
+        </div>
+      </div>
+      <form class="window-body" id="dialog-form" novalidate autocomplete="off">
+        <div class="dialog-content">
+          <svg aria-hidden="true"><use id="dialog-icon" href="#ico-info"/></svg>
+          <div id="dialog-body"></div>
+        </div>
+        <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
+        <div class="dialog-busy" id="dialog-busy" hidden>
+          <div class="progress-bar" aria-hidden="true"></div>
+          <span id="dialog-busy-text">Proszę czekać…</span>
+        </div>
+        <div class="dialog-actions" id="dialog-actions"></div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

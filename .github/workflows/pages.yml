@@ -1,0 +1,55 @@
+name: Deploy GitHub Pages
+
+# Commit bota zawiera [skip ci], więc nie uruchamia zwykłych workflowów push –
+# dlatego publikacja jest też wyzwalana zakończeniem "Update BTC portfolio".
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Update BTC portfolio"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp index.html app.js supabase-config.js aggregate-redirect.js frame-guard.js _site/
+          cp -r styles vendor _site/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

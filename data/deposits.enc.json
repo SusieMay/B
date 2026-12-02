@@ -1,0 +1,16 @@
+{
+  "format": "btc95-vault",
+  "version": 1,
+  "kind": "deposits",
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "WrafiaZtaheKYaagFwxIAQ=="
+  },
+  "cipher": {
+    "name": "AES-GCM",
+    "iv": "LwYwljf+hNx4AJp7"
+  },
+  "ciphertext": "2gMXDi9qi60vSlJpzD9zFdDFMdGcYx2laI01MyX+nLCaTysie6Sz+n6gtgxxcA0boeOJc23+XZ3z6Bp9CyXeoek1inO8iyJUwYeE2rTVb47uOP7NqVUDazjSrVtebFye0fF5bYi4vIgDzPnd8vlzFsRgt9xM9UUxiSUk4RtNNNaVqsndf9kvg/aTxlMrNdYENGQzKgXB6TBb+jKlb+VrT/9ifmYeWMKB8wxd9ZZoLGKbsobZGvW9L0v3/mkXNZo6ieBt2ODBH24PWr0daqrk5FT9hu7FaygKTn99ICybDbl2oT4qiuzIs0geD8NyV0++r7CUPfwG/pYjW+aOaRK7GjhQjQSXS+XVGO7XKvp/gQ=="
+}

@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   BTC Portfolio Manager 95 – motyw Windows 95
+   Paleta i reguły komponentów odwzorowane z classic-stylesheets
+   (theme: win9x, skin: 95) – https://github.com/nielssp/classic-stylesheets
+   Copyright (c) 2022 Niels Sonnich Poulsen, licencja MIT.
+   Ikony przycisków okna, strzałek i znaczników wbudowane jako data URI,
+   więc arkusz nie ma żadnych zewnętrznych zależności.
+   ========================================================================== */
+
+:root {
+  --desktop-bg: #008080;
+
+  --window-bg: #c0c0c0;
+  --window-fg: #000000;
+
+  --lightest: #ffffff;
+  --lighter: #e0e0e0;
+  --light: #dfdfdf;
+  --medium: #c0c0c0;
+  --dark: #808080;
+  --darker: #404040;
+  --darkest: #000000;
+
+  --button-bg: var(--window-bg);
+  --button-fg: var(--window-fg);
+  --input-bg: #ffffff;
+  --input-fg: #000000;
+
+  --title-bar-bg: var(--dark);
+  --title-bar-bg-end: #b5b5b5;
+  --title-bar-fg: var(--medium);
+  --title-bar-active-bg: #000080;
+  --title-bar-active-bg-end: #1084d0;
+  --title-bar-active-fg: #ffffff;
+
+  --selection-bg: #000080;
+  --selection-fg: #ffffff;
+  --selection-inverse: #ffff7f;
+  --tooltip-bg: #ffffe1;
+
+  --profit: #008000;
+  --loss: #800000;
+
+  --lcd-bg: #b7c4a0;
+  --lcd-fg: #1c2a12;
+
+  --font-ui: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Fixedsys Excelsior", Fixedsys, "Lucida Console", "Courier New", monospace;
+
+  --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='m1 1h1.5l3 3 3-3h1.5v1.5l-3 3 3 3v1.5h-1.5l-3-3-3 3h-1.5v-1.5l3-3-3-3z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --icon-minimize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='m1 10h7v-2h-7z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --icon-maximize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='m0 0v10h11v-10h-11zm1 2h9v7h-9v-7z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --icon-restore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='m0 4v7h8v-7zm1 2h6v4h-6zm2-6v4h1v-2h6v4h-2v1h3v-7z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m0 10 6 6 10-10v-6l-10 10-6-6z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  --icon-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' viewBox='0 0 7 4'%3E%3Cpath d='m0 4 3.5-4 3.5 4z'/%3E%3C/svg%3E");
+  --icon-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' viewBox='0 0 7 4'%3E%3Cpath d='m7 0-3.5 4-3.5-4z'/%3E%3C/svg%3E");
+  --icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7' viewBox='0 0 4 7'%3E%3Cpath d='m4 0-4 3.5 4 3.5z'/%3E%3C/svg%3E");
+  --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7' viewBox='0 0 4 7'%3E%3Cpath d='m0 0 4 3.5-4 3.5z'/%3E%3C/svg%3E");
+
+  --checker: linear-gradient(45deg, var(--lightest) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--lightest) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--lightest) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--lightest) 75%);
+
+  --taskbar-height: 28px;
+}
+
+/* --------------------------------------------------------------------------
+   Podstawy
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--desktop-bg);
+  color: var(--window-fg);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+  overflow: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+button::-moz-focus-inner { border: none; }
+
+a { color: #0000ff; }
+a:focus { outline: 1px dotted var(--darkest); }
+
+code, pre, .mono { font-family: var(--font-mono); }
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Przyciski (win9x/_buttons + skin 95)
+   -------------------------------------------------------------------------- */
+
+button, .button {
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  border: 1px solid var(--darkest);
+  border-top-color: var(--lightest);
+  border-left-color: var(--lightest);
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--light);
+  padding: 3px 10px 6px 10px;
+  min-width: 75px;
+  text-align: center;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+}
+
+button:focus-visible, .button.focus {
+  border: 1px solid var(--darkest);
+  outline: 1px dotted var(--darkest);
+  outline-offset: -4px;
+  box-shadow: inset -1px -1px 0 var(--darkest), inset 1px 1px 0 var(--lightest),
+    inset -2px -2px 0 var(--dark), inset 2px 2px 0 var(--light);
+}
+
+button.primary {
+  border: 1px solid var(--darkest);
+  box-shadow: inset 1px 1px 0 var(--lightest), inset -1px -1px 0 var(--darkest),
+    inset -2px -2px 0 var(--dark);
+}
+
+button:not(:disabled):active, button.active {
+  border: 1px solid var(--darkest);
+  box-shadow: inset 1px 1px 0 var(--dark), inset -1px -1px 0 var(--dark);
+  padding: 4px 9px 5px 11px;
+}
+
+button:disabled {
+  color: var(--dark);
+  text-shadow: 1px 1px 0 var(--lightest);
+}
+
+/* --------------------------------------------------------------------------
+   Okna (win9x/_windows)
+   -------------------------------------------------------------------------- */
+
+.window {
+  background: var(--window-bg);
+  border: 1px solid var(--light);
+  border-bottom-color: var(--darkest);
+  border-right-color: var(--darkest);
+  box-shadow: inset 1px 1px 0 var(--lightest), inset -1px -1px 0 var(--dark);
+  position: relative;
+  padding: 3px;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--title-bar-bg), var(--title-bar-bg-end));
+  color: var(--title-bar-fg);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-weight: bold;
+  user-select: none;
+}
+
+.window.active > .title-bar,
+.title-bar.active {
+  background: linear-gradient(90deg, var(--title-bar-active-bg), var(--title-bar-active-bg-end));
+  color: var(--title-bar-active-fg);
+}
+
+.title-bar-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.title-bar-text {
+  text-align: left;
+  font-weight: bold;
+  padding: 1px 4px;
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.title-bar-buttons {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  padding: 2px;
+  align-items: center;
+}
+
+.title-bar-buttons button {
+  flex-shrink: 0;
+  width: 20px;
+  height: 18px;
+  min-width: 0;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-position: 3px 3px;
+}
+
+.title-bar-buttons button:active {
+  outline: none;
+  background-position: 4px 4px;
+  box-shadow: inset -1px -1px 0 var(--light), inset 1px 1px 0 var(--dark);
+  border: 1px solid var(--lightest);
+  border-top: 1px solid var(--darkest);
+  border-left: 1px solid var(--darkest);
+  padding: 0;
+}
+
+.title-bar-buttons button:not(:active):focus-visible {
+  outline: none;
+  border: 1px solid var(--darkest);
+  border-top: 1px solid var(--lightest);
+  border-left: 1px solid var(--lightest);
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--light);
+}
+
+.title-bar-buttons button[data-minimize] { background-image: var(--icon-minimize); }
+.title-bar-buttons button[data-maximize] { background-image: var(--icon-maximize); }
+.title-bar-buttons button[data-close] { background-image: var(--icon-close); margin-left: 2px; }
+.maximized .title-bar-buttons button[data-maximize] { background-image: var(--icon-restore); }
+
+.window-body {
+  background: var(--window-bg);
+  color: var(--window-fg);
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Panele, ramki grup (win9x/_panels)
+   -------------------------------------------------------------------------- */
+
+.raised {
+  background: var(--window-bg);
+  border: 1px solid var(--lightest);
+  border-bottom-color: var(--dark);
+  border-right-color: var(--dark);
+}
+
+.lowered {
+  background: var(--window-bg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+}
+
+fieldset {
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--lightest), inset -1px -1px 0 var(--dark);
+  position: relative;
+  margin: 0;
+  padding: 8px 10px 10px;
+  min-width: 0;
+}
+
+legend {
+  text-align: left;
+  padding: 0 4px;
+  background-color: var(--button-bg);
+  display: block;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--dark);
+  border-bottom: 1px solid var(--lightest);
+  margin: 6px 0;
+}
+
+/* Pole wklęsłe jak w polu tekstowym (win9x/_inputs) */
+.field, input[type=text], input[type=password], input[type=date], select {
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--darkest), inset -1px -1px 0 var(--light);
+  padding: 2px 6px;
+}
+
+input[type=text], input[type=password], input[type=date] {
+  font: inherit;
+  height: 23px;
+  border-radius: 0;
+  min-width: 0;
+}
+
+input[type=text]:focus, input[type=password]:focus, input[type=date]:focus { outline: none; }
+input:disabled { background-color: var(--button-bg); color: var(--dark); }
+
+/* Pole wyboru (win9x/_checkboxes) */
+input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0 6px 0 0;
+  flex-shrink: 0;
+  vertical-align: -2px;
+  background: var(--input-bg) no-repeat center / 9px 9px;
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--darkest), inset -1px -1px 0 var(--light);
+}
+
+input[type=checkbox]:checked { background-image: var(--icon-check); }
+input[type=checkbox]:focus-visible { outline: 1px dotted var(--darkest); outline-offset: 2px; }
+label.checkbox { display: inline-flex; align-items: center; margin: 8px 0 4px; }
+
+/* --------------------------------------------------------------------------
+   Menu (win9x/_menus)
+   -------------------------------------------------------------------------- */
+
+[role=menubar] {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: -3px 0 1px;
+  padding: 0;
+  color: var(--window-fg);
+  background-color: var(--window-bg);
+  user-select: none;
+}
+
+[role=menubar] > li {
+  position: relative;
+  border: 1px solid transparent;
+  padding: 1px 8px;
+  cursor: default;
+  outline: none;
+}
+
+[role=menubar] > li:hover {
+  border: 1px solid var(--lightest);
+  border-right-color: var(--dark);
+  border-bottom-color: var(--dark);
+}
+
+[role=menubar] > li[aria-expanded=true] {
+  border: 1px solid var(--dark);
+  border-right-color: var(--lightest);
+  border-bottom-color: var(--lightest);
+  padding: 2px 7px 0 9px;
+}
+
+[role=menubar] > li:focus-visible > .menu-label {
+  outline: 1px dotted var(--darkest);
+}
+
+[role=menu] {
+  display: none;
+  position: absolute;
+  left: -1px;
+  top: 100%;
+  margin-top: 1px;
+  z-index: 50;
+  min-width: 200px;
+  list-style: none;
+  color: var(--window-fg);
+  background-color: var(--window-bg);
+  border: 1px solid var(--light);
+  border-right-color: var(--darkest);
+  border-bottom-color: var(--darkest);
+  box-shadow: inset 1px 1px 0 var(--lightest), inset -1px -1px 0 var(--dark), 2px 2px 0 rgba(0, 0, 0, .25);
+  padding: 2px;
+  margin-left: 0;
+}
+
+[aria-expanded=true] > [role=menu] { display: block; }
+
+[role=menu] li {
+  position: relative;
+  border: 1px solid transparent;
+  padding: 2px 20px 2px 19px;
+  white-space: nowrap;
+  outline: none;
+}
+
+[role=menu] li:hover,
+[role=menu] li:focus {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+[role=menu] li[aria-disabled=true] {
+  color: var(--dark);
+  text-shadow: 1px 1px 0 var(--lightest);
+}
+
+[role=menu] li[aria-disabled=true]:hover { text-shadow: none; }
+
+[role=menu] li[data-shortcut]::after {
+  content: attr(data-shortcut);
+  position: absolute;
+  right: 6px;
+}
+
+[role=menu] li[role=separator] {
+  border: 0;
+  border-top: 1px solid var(--dark);
+  border-bottom: 1px solid var(--lightest);
+  height: 0;
+  padding: 0;
+  margin: 3px 1px;
+  background: none;
+}
+
+[role=menu] li[role=menuitemcheckbox][aria-checked=true]::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  margin-top: -3.5px;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  -webkit-mask: var(--icon-check) no-repeat 0 0 / 7px 7px;
+  mask: var(--icon-check) no-repeat 0 0 / 7px 7px;
+}
+
+[role=menu] li[role=menuitemradio][aria-checked=true]::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  margin-top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.menu-label u, [role=menu] u { text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   Zakładki (win9x/_tabs)
+   -------------------------------------------------------------------------- */
+
+.tabs > menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 0 2px;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tabs > menu > button {
+  position: relative;
+  border-bottom: 0;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  box-shadow: inset 1px 1px 0 var(--light), inset -1px 0 0 var(--dark);
+  min-width: 0;
+  padding: 2px 10px;
+  line-height: 1.35;
+}
+
+.tabs > menu > button:focus,
+.tabs > menu > button:active {
+  border-bottom: 0;
+  border-right: 1px solid var(--darkest);
+  border-top: 1px solid var(--lightest);
+  border-left: 1px solid var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--light), inset -1px 0 0 var(--dark);
+  padding: 2px 10px;
+  outline: none;
+}
+
+.tabs > menu > button:focus-visible > span {
+  outline: 1px dotted var(--darkest);
+}
+
+.tabs > menu > button[aria-selected=true] {
+  margin: -2px -2px -1px;
+  padding: 1px 12px 5px;
+  z-index: 2;
+  background: var(--window-bg);
+}
+
+.tabs > menu > button[aria-selected=true]:first-child { margin-left: 0; }
+
+.tabs > [role=tabpanel] {
+  border-top: 1px solid var(--lightest);
+  border-left: 1px solid var(--lightest);
+  border-bottom: 1px solid var(--darkest);
+  border-right: 1px solid var(--darkest);
+  box-shadow: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--dark);
+  padding: 10px;
+  background: var(--window-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Listy i tabele szczegółowe (win9x/_lists)
+   -------------------------------------------------------------------------- */
+
+.list {
+  background: var(--input-bg);
+  color: var(--input-fg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--darker), inset -1px -1px 0 var(--light);
+  padding: 1px;
+  overflow: auto;
+  cursor: default;
+}
+
+.detailed {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.detailed th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  font-weight: normal;
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  border: 1px solid var(--darkest);
+  border-top-color: var(--lightest);
+  border-left-color: var(--lightest);
+  box-shadow: inset -1px -1px 0 var(--dark);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.detailed td {
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.detailed tbody tr:hover {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+.detailed tbody tr:hover .profit,
+.detailed tbody tr:hover .loss { color: inherit; }
+
+.detailed tbody tr[aria-selected] { cursor: default; }
+.detailed tbody tr[aria-selected=true],
+.detailed tbody tr[aria-selected=true] td.muted {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+.detailed tbody tr[aria-selected=true] .profit,
+.detailed tbody tr[aria-selected=true] .loss { color: inherit; }
+.detailed tbody tr[aria-selected=true]:focus { outline: 1px dotted var(--selection-inverse); outline-offset: -1px; }
+.detailed tbody tr:focus { outline: none; }
+
+.detailed tfoot td {
+  border-top: 1px solid var(--dark);
+  font-weight: bold;
+}
+
+.detailed .num { text-align: right; font-family: var(--font-mono); }
+.detailed th.num { font-family: inherit; }
+
+/* --------------------------------------------------------------------------
+   Pasek postępu (win9x/_progress)
+   -------------------------------------------------------------------------- */
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+  background: var(--button-bg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  height: 13px;
+  width: 100px;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  border: 1px solid var(--button-bg);
+  background: repeating-linear-gradient(90deg, var(--selection-bg), var(--selection-bg) 6px, transparent 6px, transparent 8px);
+  animation: 1s infinite linear indeterminate;
+}
+
+@keyframes indeterminate {
+  from { margin-left: -30px; }
+  to { margin-left: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   Paski przewijania (win9x/_scrollbars)
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  background-color: var(--window-bg);
+  background-image: var(--checker);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-corner { background: var(--window-bg); }
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-thumb {
+  background-color: var(--button-bg);
+  border: 1px solid var(--darkest);
+  border-top-color: var(--light);
+  border-left-color: var(--light);
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--lightest);
+}
+
+::-webkit-scrollbar-button {
+  width: 16px;
+  height: 16px;
+  display: none;
+  background-repeat: no-repeat;
+}
+
+::-webkit-scrollbar-button:single-button { display: block; }
+::-webkit-scrollbar-button:active { border: 1px solid var(--dark); box-shadow: none; }
+::-webkit-scrollbar-button:vertical:decrement { background-image: var(--icon-arrow-up); background-position: 3px 5px; }
+::-webkit-scrollbar-button:vertical:increment { background-image: var(--icon-arrow-down); background-position: 3px 5px; }
+::-webkit-scrollbar-button:horizontal:decrement { background-image: var(--icon-arrow-left); background-position: 4px 3px; }
+::-webkit-scrollbar-button:horizontal:increment { background-image: var(--icon-arrow-right); background-position: 5px 3px; }
+
+/* ==========================================================================
+   Układ aplikacji
+   ========================================================================== */
+
+.desktop {
+  position: fixed;
+  inset: 0 0 var(--taskbar-height) 0;
+  overflow: auto;
+  padding: 16px 16px 24px 104px;
+  background: var(--desktop-bg);
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 80px;
+}
+
+.desktop-icon {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  cursor: default;
+  color: var(--lightest);
+  text-align: center;
+}
+
+.desktop-icon svg { width: 32px; height: 32px; }
+
+.desktop-icon .icon-label {
+  padding: 1px 2px;
+  border: 1px dotted transparent;
+}
+
+.desktop-icon:focus .icon-label {
+  background: var(--selection-bg);
+  border-color: var(--selection-inverse);
+}
+
+.desktop-icon:focus svg { filter: brightness(.6) sepia(1) hue-rotate(190deg) saturate(4); }
+
+#app-window {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+#app-window.maximized {
+  position: fixed;
+  inset: 0 0 var(--taskbar-height) 0;
+  max-width: none;
+  margin: 0;
+  overflow: auto;
+  z-index: 20;
+}
+
+#app-window:not(.active) > .title-bar { background: linear-gradient(90deg, var(--title-bar-bg), var(--title-bar-bg-end)); color: var(--title-bar-fg); }
+
+.app-body { padding: 0 2px 2px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 2px 8px;
+}
+
+.toolbar .spacer { flex: 1; }
+
+/* Komunikat ostrzegawczy */
+.notice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  background: var(--tooltip-bg);
+  border: 1px solid var(--darkest);
+}
+
+.notice ul { margin: 0; padding-left: 16px; }
+.notice .notice-icon { flex-shrink: 0; width: 24px; height: 24px; }
+
+/* --------------------------------------------------------------------------
+   Kafelki statusu
+   -------------------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tile { display: flex; flex-direction: column; }
+.tile legend { font-weight: bold; }
+
+.display {
+  flex: 1;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--darkest), inset -1px -1px 0 var(--light);
+  padding: 6px 8px 7px;
+  font-family: var(--font-mono);
+  min-height: 78px;
+  overflow: hidden;
+}
+
+.display-main {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display-sub {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--dark);
+}
+
+.display-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.display-row + .display-row { margin-top: 2px; }
+.display-row .value { font-size: 14px; font-weight: bold; }
+
+.profit { color: var(--profit); }
+.loss { color: var(--loss); }
+.muted { color: var(--dark); }
+
+/* Tryb „Ekran LCD” (Widok → Ekran LCD) */
+body.lcd .display {
+  background-color: var(--lcd-bg);
+  color: var(--lcd-fg);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .15);
+}
+
+body.lcd .display .display-label { color: #4a5a3a; }
+
+/* --------------------------------------------------------------------------
+   Wykres
+   -------------------------------------------------------------------------- */
+
+.chart-frame {
+  position: relative;
+  height: 340px;
+  background: var(--input-bg);
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--darkest), inset -1px -1px 0 var(--light);
+  padding: 8px;
+}
+
+.chart-frame canvas { image-rendering: pixelated; }
+
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark);
+  text-align: center;
+  padding: 16px;
+}
+
+.range-buttons { display: flex; gap: 2px; }
+.range-buttons button { min-width: 52px; padding: 3px 6px 5px; }
+.range-buttons button[aria-pressed=true] {
+  border: 1px solid var(--darkest);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--dark);
+  background-color: var(--window-bg);
+  background-image: var(--checker);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  padding: 4px 5px 4px 7px;
+}
+
+.legend { display: flex; gap: 14px; align-items: center; }
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  vertical-align: middle;
+  margin-right: 4px;
+  border-top: 3px solid;
+}
+
+/* --------------------------------------------------------------------------
+   Tabele w zakładkach
+   -------------------------------------------------------------------------- */
+
+.panel-grid { display: grid; gap: 10px; }
+
+.table-box { max-height: 300px; }
+.table-box.tall { max-height: 380px; }
+
+.badge {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  font-size: 10px;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--darker);
+}
+
+pre.snippet {
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  white-space: pre-wrap;
+}
+
+/* --------------------------------------------------------------------------
+   Pasek stanu
+   -------------------------------------------------------------------------- */
+
+.status-bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.status-bar-field {
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  padding: 2px 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.status-bar-field.grow { flex: 1; }
+
+.led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--darker);
+  background: var(--dark);
+}
+
+.led.ok { background: #00ff00; }
+.led.warn { background: #ffff00; }
+.led.err { background: #ff0000; }
+
+/* --------------------------------------------------------------------------
+   Pasek zadań
+   -------------------------------------------------------------------------- */
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--taskbar-height);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  background: var(--window-bg);
+  border-top: 1px solid var(--light);
+  box-shadow: inset 0 1px 0 var(--lightest);
+}
+
+.taskbar button {
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 3px;
+}
+
+.taskbar button:not(:disabled):active { padding: 3px 5px 2px 7px; }
+
+.start-button { min-width: 0; font-weight: bold; }
+.start-button svg, .task-button svg { width: 16px; height: 16px; }
+
+.task-button {
+  min-width: 0;
+  width: 200px;
+  justify-content: flex-start;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.task-button span { overflow: hidden; text-overflow: ellipsis; }
+
+.task-button.active,
+.start-button.active {
+  font-weight: bold;
+  border: 1px solid var(--darkest);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+  box-shadow: inset 1px 1px 0 var(--dark);
+  background-color: var(--window-bg);
+  background-image: var(--checker);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  padding: 3px 5px 2px 7px;
+}
+
+.start-button.active { background-image: none; }
+
+.tray {
+  margin-left: auto;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--dark);
+  border-bottom-color: var(--lightest);
+  border-right-color: var(--lightest);
+}
+
+.start-menu {
+  position: fixed;
+  left: 2px;
+  bottom: calc(var(--taskbar-height) - 2px);
+  z-index: 110;
+  display: flex;
+  min-width: 210px;
+}
+
+.start-menu .start-stripe {
+  width: 24px;
+  background: linear-gradient(0deg, var(--title-bar-active-bg), var(--title-bar-active-bg-end));
+  color: var(--lightest);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 0;
+  letter-spacing: 1px;
+}
+
+.start-menu .start-stripe span { color: var(--light); font-weight: normal; }
+
+.start-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.start-menu li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  outline: none;
+}
+
+.start-menu li svg { width: 24px; height: 24px; }
+.start-menu li:hover, .start-menu li:focus { background: var(--selection-bg); color: var(--selection-fg); }
+.start-menu li[role=separator] { padding: 0; margin: 3px 1px; border-top: 1px solid var(--dark); border-bottom: 1px solid var(--lightest); background: none; }
+
+/* --------------------------------------------------------------------------
+   Okna dialogowe
+   -------------------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog { width: min(420px, calc(100vw - 24px)); }
+.dialog .window-body { padding: 12px; }
+.dialog-content { display: flex; gap: 14px; align-items: flex-start; }
+.dialog-content svg { width: 32px; height: 32px; flex-shrink: 0; }
+.dialog-content p { margin: 0 0 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+.dialog.wide { width: min(520px, calc(100vw - 24px)); }
+.dialog.busy, .dialog.busy * { cursor: progress; }
+#dialog-body { flex: 1; min-width: 0; }
+
+.dialog-error {
+  margin: 10px 0 0;
+  padding: 4px 6px 4px 26px;
+  color: var(--loss);
+  background: var(--tooltip-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h2v2h1v3h1v3h1v3h1v3h1v2H1v-2h1v-3h1V8h1V5h1V2h1z'/%3E%3Cpath fill='%23ff0' d='M7 2h2v3h1v3h1v3h1v3H3v-3h1V8h1V5h1V2z'/%3E%3Cpath d='M7 5h2v5H7zM7 11h2v2H7z'/%3E%3C/svg%3E") no-repeat 5px center;
+  border: 1px solid var(--darkest);
+}
+
+.dialog-busy { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.dialog-busy[hidden] { display: none; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.form-grid label { white-space: nowrap; }
+.field-row { display: flex; gap: 6px; min-width: 0; }
+.field-row input { flex: 1; }
+.field-row button { white-space: nowrap; }
+
+fieldset > .toolbar { margin-bottom: 6px; }
+
+/* --------------------------------------------------------------------------
+   Responsywność
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .desktop { padding: 6px 6px 16px; }
+  .desktop-icons { display: none; }
+  .tiles { grid-template-columns: 1fr; }
+  .status-bar { flex-wrap: wrap; }
+  .task-button { width: 140px; }
+  .chart-frame { height: 260px; }
+}

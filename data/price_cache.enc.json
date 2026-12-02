@@ -1,0 +1,16 @@
+{
+  "format": "btc95-vault",
+  "version": 1,
+  "kind": "price_cache",
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "jhqgN7HKaFLuVloWuLb8CQ=="
+  },
+  "cipher": {
+    "name": "AES-GCM",
+    "iv": "u+0o6G2Y/ByWXSIx"
+  },
+  "ciphertext": "hPDAg8FbTS0tunTHcqlGfPavvWeq5ZxlPr5sZmhQqVJh+xJ8c8SsjzLUwjkC1vmXhQTozyZ2f7JXW2ONaFpTiXz6IG+vuJZAUq1ueYzT+8vclTB4Qz4oFff7DotCdKduHSUx1APgtHBuhH1KuxjEWPiryNU/hAcJ7J4K4lBKuyFPIEvtR8+slb7DFOZQS8l9D4k6OdOd0+wxOYRqxdSapRqd0ZhxT9LSMYmIhd1C2VfuRw=="
+}
